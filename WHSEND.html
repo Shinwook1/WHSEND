@@ -181,6 +181,22 @@
       line-height: 24px;
       text-align: center;
     }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #a3a3a3;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
     button.btn {
       display: flex;
       align-items: center;
@@ -246,61 +262,13 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('message', event)">Message</button>
-      <button class="tab-btn" onclick="switchTab('embed', event)">Embed</button>
+      <button class="tab-btn active" onclick="switchTab('embed', event)">Embed</button>
+      <button class="tab-btn" onclick="switchTab('container', event)">Container</button>
       <button class="tab-btn" onclick="switchTab('terror', event)">테러</button>
     </div>
 
-    <!-- MESSAGE TAB -->
-    <div id="tab-message" class="tab-content active">
-      <div class="field">
-        <label for="msgUsername">보내는 사람 이름 (USERNAME - 선택)</label>
-        <input id="msgUsername" spellcheck="false" autocomplete="off" placeholder="이름 입력">
-      </div>
-      <div class="field">
-        <label>프로필 사진 설정</label>
-        <div class="profile-select-row">
-          <img id="msgAvatarPreviewImg" class="profile-preview-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="preview">
-          <select id="msgAvatarPreset" onchange="updatePresetPreview('msg')">
-            <option value="blue" selected>Blue (파란색)</option>
-            <option value="gray">Gray (회색)</option>
-            <option value="green">Green (초록색)</option>
-            <option value="orange">Orange (주황색)</option>
-            <option value="red">Red (빨간색)</option>
-            <option value="pink">Pink (분홍색)</option>
-            <option value="custom">커스텀 이미지 파일 사용</option>
-          </select>
-        </div>
-      </div>
-      
-      <div class="field" id="msgCustomAvatarBox" style="display: none;">
-        <label>프로필 커스텀 이미지</label>
-        <div class="img-upload-box" onclick="document.getElementById('msgProfileFile').click()">
-          <span class="img-upload-text">📁 파일 탐색기 열기</span>
-          <input type="file" id="msgProfileFile" accept="image/*" onchange="handleProfileFileSelect(this, 'msg')">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="msgContent">일반 메시지 내용</label>
-        <textarea id="msgContent" rows="3" placeholder="메시지 입력"></textarea>
-      </div>
-      <div class="field">
-        <label>메시지 본문 이미지 첨부 (선택)</label>
-        <div class="img-upload-box" onclick="document.getElementById('msgFile').click()">
-          <span class="img-upload-text">📁 파일 탐색기 열기</span>
-          <input type="file" id="msgFile" accept="image/*" onchange="handleFileSelect(this, 'msg')">
-        </div>
-        <div id="preview-container-msg" class="img-preview-container">
-          <img id="preview-msg" class="img-preview" src="" alt="preview">
-          <button class="remove-img-btn" onclick="clearImage('msg')">✕</button>
-        </div>
-      </div>
-      <button class="btn" onclick="sendSingle('message')">메시지 전송</button>
-    </div>
-
     <!-- EMBED TAB -->
-    <div id="tab-embed" class="tab-content">
+    <div id="tab-embed" class="tab-content active">
       <div class="field">
         <label for="embedUsername">보내는 사람 이름 (USERNAME - 선택)</label>
         <input id="embedUsername" spellcheck="false" autocomplete="off" placeholder="이름 입력">
@@ -365,6 +333,78 @@
       <button class="btn" onclick="sendSingle('embed')">임베드 전송</button>
     </div>
 
+    <!-- CONTAINER TAB (COMPONENTS V2) -->
+    <div id="tab-container" class="tab-content">
+      <div class="field">
+        <label for="containerUsername">보내는 사람 이름 (USERNAME - 선택)</label>
+        <input id="containerUsername" spellcheck="false" autocomplete="off" placeholder="이름 입력">
+      </div>
+      <div class="field">
+        <label>프로필 사진 설정</label>
+        <div class="profile-select-row">
+          <img id="containerAvatarPreviewImg" class="profile-preview-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="preview">
+          <select id="containerAvatarPreset" onchange="updatePresetPreview('container')">
+            <option value="blue" selected>Blue (파란색)</option>
+            <option value="gray">Gray (회색)</option>
+            <option value="green">Green (초록색)</option>
+            <option value="orange">Orange (주황색)</option>
+            <option value="red">Red (빨간색)</option>
+            <option value="pink">Pink (분홍색)</option>
+            <option value="custom">커스텀 이미지 파일 사용</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="containerCustomAvatarBox" style="display: none;">
+        <label>프로필 커스텀 이미지</label>
+        <div class="img-upload-box" onclick="document.getElementById('containerProfileFile').click()">
+          <span class="img-upload-text">📁 파일 탐색기 열기</span>
+          <input type="file" id="containerProfileFile" accept="image/*" onchange="handleProfileFileSelect(this, 'container')">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="containerHeader">컨테이너 상단 헤더 (HEADER - 선택)</label>
+        <input id="containerHeader" placeholder="예: 공지사항 안내 (마크다운 지원)">
+      </div>
+      <div class="field">
+        <label for="containerColor">컨테이너 강조 색상 (ACCENT COLOR)</label>
+        <select id="containerColor">
+          <option value="Red">Red</option>
+          <option value="Orange">Orange</option>
+          <option value="Yellow">Yellow</option>
+          <option value="Green">Green</option>
+          <option value="Blue" selected>Blue</option>
+          <option value="Indigo">Indigo</option>
+          <option value="Purple">Purple</option>
+          <option value="White">White</option>
+          <option value="Black">Black</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="containerContent">컨테이너 본문 내용 (TEXT DISPLAY)</label>
+        <textarea id="containerContent" rows="3" placeholder="컨테이너 안에 들어갈 본문 내용 입력"></textarea>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="containerDivider" checked>
+        <span>헤더와 본문 사이에 구분선(Separator) 넣기</span>
+      </label>
+
+      <div class="field">
+        <label>컨테이너 갤러리 이미지 첨부 (MEDIA GALLERY - 선택)</label>
+        <div class="img-upload-box" onclick="document.getElementById('containerFile').click()">
+          <span class="img-upload-text">📁 파일 탐색기 열기</span>
+          <input type="file" id="containerFile" accept="image/*" onchange="handleFileSelect(this, 'container')">
+        </div>
+        <div id="preview-container-container" class="img-preview-container">
+          <img id="preview-container" class="img-preview" src="" alt="preview">
+          <button class="remove-img-btn" onclick="clearImage('container')">✕</button>
+        </div>
+      </div>
+      <button class="btn" onclick="sendSingle('container')">컨테이너 전송</button>
+    </div>
+
     <!-- TERROR TAB -->
     <div id="tab-terror" class="tab-content">
       <div class="field">
@@ -403,8 +443,8 @@
     };
 
     let sendingStates = { 1: false, 2: false, 3: false };
-    let attachedFiles = { msg: null, embed: null };
-    let profileFiles = { msg: null, embed: null };
+    let attachedFiles = { embed: null, container: null };
+    let profileFiles = { embed: null, container: null };
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedUrl = localStorage.getItem('saved_webhook_url');
@@ -419,7 +459,7 @@
         if (item.type.indexOf('image') !== -1) {
           const blob = item.getAsFile();
           const activeTab = document.querySelector('.tab-content.active').id;
-          const targetKey = activeTab === 'tab-message' ? 'msg' : (activeTab === 'tab-embed' ? 'embed' : null);
+          const targetKey = activeTab === 'tab-embed' ? 'embed' : (activeTab === 'tab-container' ? 'container' : null);
           if (targetKey) {
             const presetSelect = document.getElementById(`${targetKey}AvatarPreset`);
             if (presetSelect.value === 'custom') {
@@ -505,7 +545,7 @@
     }
 
     function switchTab(tab, event) {
-      ['message', 'embed', 'terror'].forEach(t => {
+      ['embed', 'container', 'terror'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.remove('active');
       });
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -516,9 +556,13 @@
       }
     }
 
+    function appendQueryParam(baseUrl, param) {
+      return baseUrl.includes('?') ? `${baseUrl}&${param}` : `${baseUrl}?${param}`;
+    }
+
     async function sendSingle(type) {
-      const url = document.getElementById('webhookUrl').value.trim();
-      if (!url) return showToast('웹훅 주소를 입력해주세요.', true);
+      const rawUrl = document.getElementById('webhookUrl').value.trim();
+      if (!rawUrl) return showToast('웹훅 주소를 입력해주세요.', true);
 
       const username = document.getElementById(`${type}Username`).value.trim();
       const presetVal = document.getElementById(`${type}AvatarPreset`).value;
@@ -527,6 +571,7 @@
 
       const formData = new FormData();
       let payload = {};
+      let targetUrl = rawUrl;
 
       if (username) payload.username = username;
 
@@ -536,11 +581,7 @@
         payload.avatar_url = DISCORD_AVATARS[presetVal] || DISCORD_AVATARS.blue;
       }
 
-      if (type === 'message') {
-        const content = document.getElementById('msgContent').value.trim();
-        if (!content && !bodyFile) return showToast('메시지 내용이나 이미지를 입력해주세요.', true);
-        if (content) payload.content = content;
-      } else {
+      if (type === 'embed') {
         const title = document.getElementById('embedTitle').value.trim();
         const content = document.getElementById('embedContent').value.trim();
         const embedColorKey = document.getElementById('embedColor').value;
@@ -557,6 +598,66 @@
         }
 
         payload.embeds = [embedObj];
+      } else if (type === 'container') {
+        const header = document.getElementById('containerHeader').value.trim();
+        const content = document.getElementById('containerContent').value.trim();
+        const colorKey = document.getElementById('containerColor').value;
+        const useDivider = document.getElementById('containerDivider').checked;
+
+        if (!header && !content && !bodyFile) {
+          return showToast('헤더, 본문, 이미지 중 하나는 입력해야 합니다.', true);
+        }
+
+        const innerComponents = [];
+
+        if (header) {
+          // ## 마크다운이 없으면 헤더 크기로 자동 강조
+          const formattedHeader = header.startsWith('#') ? header : `## ${header}`;
+          innerComponents.push({
+            type: 10, // TextDisplay
+            content: formattedHeader
+          });
+        }
+
+        if (header && content && useDivider) {
+          innerComponents.push({
+            type: 14, // Separator
+            divider: true,
+            spacing: 1
+          });
+        }
+
+        if (content) {
+          innerComponents.push({
+            type: 10, // TextDisplay
+            content: content
+          });
+        }
+
+        if (bodyFile) {
+          innerComponents.push({
+            type: 12, // MediaGallery
+            items: [
+              {
+                media: {
+                  url: 'attachment://body_image.png'
+                }
+              }
+            ]
+          });
+        }
+
+        // Components V2 플래그(32768) 및 with_components=true 쿼리 적용
+        payload.flags = 32768;
+        payload.components = [
+          {
+            type: 17, // Container
+            accent_color: COLOR_MAP[colorKey] || 3447003,
+            components: innerComponents
+          }
+        ];
+
+        targetUrl = appendQueryParam(rawUrl, 'with_components=true');
       }
 
       const hasFiles = bodyFile || (presetVal === 'custom' && profileFile);
@@ -574,9 +675,9 @@
       try {
         let res;
         if (hasFiles) {
-          res = await fetch(url, { method: 'POST', body: formData });
+          res = await fetch(targetUrl, { method: 'POST', body: formData });
         } else {
-          res = await fetch(url, {
+          res = await fetch(targetUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -587,6 +688,8 @@
           showToast('성공적으로 전송되었습니다!');
           if (bodyFile) clearImage(type);
         } else {
+          const errText = await res.text();
+          console.error('Webhook Error:', errText);
           showToast(`전송 실패 (${res.status})`, true);
         }
       } catch (e) {
